@@ -1,0 +1,21 @@
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+
+# Temporary files
+*.log
+
+# Dataset files
+KDDTrain+.txt
+KDDTest+.txt
