@@ -1,0 +1,561 @@
+
+/* =====================================
+   UNISHIELD AI - CYBER SECURITY THEME
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080f1e;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #0d1729;
+    border-right: 1px solid #1e293b;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 50px;
+    padding-left: 10px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 14px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #142d4b;
+    color: #38bdf8;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #cbd5e1;
+    font-size: 13px;
+    padding: 15px 8px;
+    border-top: 1px solid #1e293b;
+}
+
+.sidebar-bottom p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+/* =====================================
+   STATUS INDICATOR
+===================================== */
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+/* =====================================
+   MAIN DASHBOARD
+===================================== */
+
+.dashboard {
+    margin-left: 245px;
+    padding: 30px 35px;
+    max-width: 1700px;
+}
+
+/* TOP HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    color: #f8fafc;
+}
+
+.topbar p {
+    color: #94a3b8;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.system-status {
+    background: #102b28;
+    color: #4ade80;
+    border: 1px solid #166534;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+section {
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    color: #f1f5f9;
+}
+
+.section-heading p {
+    color: #64748b;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+/* =====================================
+   SUMMARY CARDS
+===================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #111e32;
+    border: 1px solid #24344c;
+    border-radius: 13px;
+    padding: 23px;
+    min-height: 170px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 8px 25px #0004;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-top: 12px;
+    color: #f8fafc;
+}
+
+.card span {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: #1e3a5f;
+    color: #38bdf8;
+}
+
+.green-card .card-icon {
+    background: #123b30;
+    color: #4ade80;
+}
+
+.orange-card .card-icon {
+    background: #422b18;
+    color: #fb923c;
+}
+
+.red-card .card-icon {
+    background: #451e2a;
+    color: #fb7185;
+}
+
+/* =====================================
+   CHARTS
+===================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: #111e32;
+    border: 1px solid #24344c;
+    padding: 23px;
+    border-radius: 13px;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    color: #e2e8f0;
+    font-size: 16px;
+}
+
+.chart-card p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    margin-top: 22px;
+}
+
+.chart-card:last-child {
+    grid-column: 1 / -1;
+}
+
+.chart-card:last-child .chart-container {
+    height: 220px;
+}
+
+/* =====================================
+   ACTIVITY AND ALERT TABLES
+===================================== */
+
+.activity {
+    background: #111e32;
+    border: 1px solid #24344c;
+    padding: 25px;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    min-width: 600px;
+}
+
+th {
+    background: #17263d;
+    color: #7dd3fc;
+    text-align: left;
+    padding: 15px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #26364d;
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #17263d;
+}
+
+.success {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.failed {
+    color: #fb7185;
+    font-weight: bold;
+}
+
+/* =====================================
+   ALERT SECTION
+===================================== */
+
+.alerts-section {
+    margin-top: 35px;
+}
+
+.severity-high {
+    color: #fb7185;
+    font-weight: bold;
+}
+
+.severity-medium {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+.severity-low {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 25px 0;
+    border-top: 1px solid #1e293b;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .dashboard {
+        margin-left: 0;
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 650px) {
+    .cards,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card:last-child {
+        grid-column: auto;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* =====================================
+   PREMIUM CYBERSECURITY COLOUR UPDATE
+===================================== */
+
+body {
+    background: #0b1220;
+    color: #eaf2ff;
+}
+
+.sidebar {
+    background: #101a2d;
+    border-right: 1px solid #243653;
+}
+
+.logo {
+    color: #38bdf8;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #1b3455;
+    color: #67e8f9;
+}
+
+.dashboard {
+    background: #0b1220;
+}
+
+.topbar h1,
+.section-heading h2 {
+    color: #f1f5f9;
+}
+
+.card,
+.chart-card,
+.activity {
+    background: #14233b;
+    border: 1px solid #263e5e;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.card:hover,
+.chart-card:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 8px 25px #0284c733;
+}
+
+.blue-card .card-icon {
+    background: #193e63;
+    color: #38bdf8;
+}
+
+.green-card .card-icon {
+    background: #164b47;
+    color: #2dd4bf;
+}
+
+.orange-card .card-icon {
+    background: #51401f;
+    color: #fbbf24;
+}
+
+.red-card .card-icon {
+    background: #512b3e;
+    color: #fb7185;
+}
+
+.card h2 {
+    color: #f8fafc;
+}
+
+.card p,
+.section-heading p,
+.chart-card p {
+    color: #9db0ca;
+}
+
+th {
+    background: #1c3150;
+    color: #67e8f9;
+}
+
+td {
+    color: #d5e2f3;
+    border-bottom: 1px solid #2a405e;
+}
+
+tbody tr:hover {
+    background: #1b3455;
+}
+
+.success {
+    color: #2dd4bf;
+}
+
+.failed {
+    color: #fb7185;
+}
+
+.severity-high {
+    color: #fb7185;
+}
+
+.severity-medium {
+    color: #fbbf24;
+}
+
+.severity-low {
+    color: #2dd4bf;
+}
+
+footer {
+    border-top-color: #263e5e;
+    color: #8194b0;
+}
+
+
+/* =====================================
+   NETWORK MONITORING SECTION
+===================================== */
+
+.network-cards {
+    margin-bottom: 22px;
+}
+
+.network-chart {
+    margin-top: 20px;
+}
+
+.network-notice {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #1b3455;
+    color: #67e8f9;
+    font-size: 12px;
+    text-align: center;
+}

@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UniShield AI | Network Security Dashboard</title>
+
+    <link rel="stylesheet" href="/admin_dashboard/style.css">
+
+    <!-- Chart.js for interactive graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            🛡️ UniShield AI
+        </div>
+
+        <nav>
+            <a href="#overview" class="active">◈ Overview</a>
+            <a href="#analytics">▥ Security Analytics</a>
+            <a href="#activity">◷ Login Activity</a>
+            <a href="#alerts">⚠ Security Alerts</a>
+            <a href="#network">⌁ Network Traffic</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            Monitoring System
+            <p>University Network Security</p>
+        </div>
+    </aside>
+
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Monitoring</h1>
+                <p>AI-Based Network Intrusion Detection System</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Monitoring
+            </div>
+        </header>
+
+
+        <!-- Overview -->
+        <section id="overview">
+
+            <div class="section-heading">
+                <h2>Security Overview</h2>
+                <p>Live authentication monitoring</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card blue-card">
+                    <div class="card-icon">↗</div>
+                    <p>Total Login Attempts</p>
+                    <h2 id="totalAttempts">0</h2>
+                    <span>Recorded attempts</span>
+                </div>
+
+                <div class="card green-card">
+                    <div class="card-icon">✓</div>
+                    <p>Successful Logins</p>
+                    <h2 id="successfulLogins">0</h2>
+                    <span>Authorized logins</span>
+                </div>
+
+                <div class="card orange-card">
+                    <div class="card-icon">✕</div>
+                    <p>Failed Logins</p>
+                    <h2 id="failedLogins">0</h2>
+                    <span>Unsuccessful attempts</span>
+                </div>
+
+                <div class="card red-card">
+                    <div class="card-icon">⚠</div>
+                    <p>Security Alerts</p>
+                    <h2 id="securityAlerts">0</h2>
+                    <span>Detected suspicious patterns</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Analytics -->
+        <section id="analytics">
+
+            <div class="section-heading">
+                <h2>Security Analytics</h2>
+                <p>Visual analysis of authentication events</p>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Login Distribution</h3>
+                    <p>Successful vs failed logins</p>
+
+                    <div class="chart-container">
+                        <canvas id="loginChart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="chart-card">
+                    <h3>Login Activity Timeline</h3>
+                    <p>Recorded login events over time</p>
+
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="chart-card">
+                    <h3>Security Alert Severity</h3>
+                    <p>Distribution of detected alerts</p>
+
+                    <div class="chart-container">
+                        <canvas id="alertChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Login Activity -->
+        <section class="activity" id="activity">
+
+            <div class="section-heading">
+                <h2>Recent Login Activity</h2>
+                <p>Latest authentication records from the university portal</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Status</th>
+                            <th>IP Address</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable">
+                        <tr>
+                            <td colspan="4">Loading activity...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Security Alerts -->
+        <section class="activity alerts-section" id="alerts">
+
+            <div class="section-heading">
+                <h2>Security Alerts</h2>
+                <p>Suspicious authentication patterns detected by UniShield AI</p>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>IP Address</th>
+                            <th>Alert Type</th>
+                            <th>Severity</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="alertsTable">
+                        <tr>
+                            <td colspan="5">Loading security alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <footer>
+            UniShield AI | University Network Security Monitoring
+
+
+<!-- =====================================
+     NETWORK TRAFFIC MONITORING
+===================================== -->
+
+<section id="network">
+
+    <div class="section-heading">
+        <h2>Network Traffic Monitoring</h2>
+        <p>Network security and intrusion monitoring</p>
+    </div>
+
+    <div class="cards network-cards">
+
+        <div class="card">
+            <div class="card-icon">↓</div>
+            <p>Incoming Traffic</p>
+            <h2 id="incomingTraffic">--</h2>
+            <span>Waiting for network sensor</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">↑</div>
+            <p>Outgoing Traffic</p>
+            <h2 id="outgoingTraffic">--</h2>
+            <span>Waiting for network sensor</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⌁</div>
+            <p>Suspicious Connections</p>
+            <h2 id="suspiciousConnections">--</h2>
+            <span>Waiting for network analysis</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⚠</div>
+            <p>Detected Intrusions</p>
+            <h2 id="detectedIntrusions">--</h2>
+            <span>Waiting for detection engine</span>
+        </div>
+
+    </div>
+
+    <div class="chart-card network-chart">
+
+        <h3>Network Traffic Analysis</h3>
+
+        <p>Incoming and outgoing traffic over time</p>
+
+        <div class="chart-container">
+            <canvas id="networkChart"></canvas>
+        </div>
+
+        <p class="network-notice">
+            Network monitoring is not connected yet.
+            Traffic statistics will appear after sensor integration.
+        </p>
+
+    </div>
+
+</section>
+
+        </footer>
+
+    </main>
+
+    <script src="/admin_dashboard/script.js"></script>
+
+</body>
+</html>
