@@ -13,7 +13,7 @@
 | Project Type | Network Intrusion Detection |
 | Project Level | Advanced |
 | Dataset | NSL-KDD |
-| Status | In Progress |
+| Status | Completed |
 
 ## 📖 Project Overview
 
@@ -175,7 +175,7 @@ The ML model is evaluated using the following metrics:
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ushaharathi6-glitch/Network_Intrusion_Detection
 cd UniShield_AI
 ```
 
